@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core">
+
+<h:head>
+    <meta charset="utf-8" />
+    <title>Lab 03</title>
+    <h:outputStylesheet name="style.css" library="css" />
+</h:head>
+<h:body>
+    <header class="header">
+        <div class="left_header">
+        <h2>Лабораторная работа №3</h2>
+        <h:link value="Основная страница" outcome="game" class="a" />
+        </div>
+
+        <div class="right_header">
+        Львова Елизавета Юрьевна
+        <br />
+        <strong>Группа:</strong> P3213<br /> <strong>Вариант:</strong> 1732
+        </div>
+    </header>
+
+    <div class="container">
+        <header>
+            Текущее время:
+            <p id="clock">
+                Тут будет текущее время
+            </p>
+            <br/>
+        </header>
+        <br/>
+        <canvas height='480' width='480' id='myCanvas'></canvas>
+    </div>
+    <h:outputScript library="js" name="clock.js"/>
+</h:body>
+</html>

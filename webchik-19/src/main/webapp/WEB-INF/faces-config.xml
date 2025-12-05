@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<faces-config xmlns="http://java.sun.com/xml/ns/javaee"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemalocation="http://java.sun.com/xml/ns/javaee
+              http://java.sun.com/xml/ns/javaee/web-facesconfig_2_0.xsd"
+              version="2.0">
+
+    <application>
+        <state-saving-method>client</state-saving-method>
+    </application>
+
+    <navigation-rule>
+    <from-view-id>*</from-view-id>    
+    <navigation-case>
+        <from-outcome>welcome</from-outcome>
+        <to-view-id>/welcome.xhtml</to-view-id>
+    </navigation-case>
+    
+    <navigation-case>
+        <from-outcome>game</from-outcome>
+        <to-view-id>/game.xhtml</to-view-id>
+    </navigation-case>
+
+    <navigation-case>
+        <from-outcome>task</from-outcome>
+        <to-view-id>/task.xhtml</to-view-id>
+    </navigation-case>
+</navigation-rule>
+
+</faces-config>

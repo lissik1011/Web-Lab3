@@ -1,0 +1,40 @@
+plugins {
+    id 'java'
+    id 'war'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // https://mvnrepository.com/artifact/javax/javaee-api
+    compileOnly 'javax:javaee-api:8.0'
+
+    // https://mvnrepository.com/artifact/org.primefaces/primefaces
+    implementation 'org.primefaces:primefaces:8.0'
+
+    // https://mvnrepository.com/artifact/org.postgresql/postgresql
+    implementation 'org.postgresql:postgresql:42.7.7'
+
+    // // https://mvnrepository.com/artifact/org.icefaces/icefaces
+    // implementation 'org.icefaces:icefaces:4.3.0'
+}
+
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+compileJava {
+    options.encoding = 'UTF-8'
+}
+
+jar.enabled = false
+war.enabled = true
+
+war {
+    archiveFileName = 'Lab3.war'
+}

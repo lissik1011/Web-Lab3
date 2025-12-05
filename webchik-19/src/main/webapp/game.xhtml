@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+  xmlns:p="http://primefaces.org/ui"
+>
+  <!-- xmlns:ace="http://www.icefaces.org/icefaces/components" -->
+
+  <h:head>
+    <meta charset="utf-8" />
+    <title>Lab 03</title>
+    <h:outputStylesheet name="style.css" library="css" />
+  </h:head>
+  <h:body>
+    <header class="header">
+      <div class="left_header">
+        <h2>Лабораторная работа №3</h2>
+        <h:link value="Стартовая страница" outcome="welcome" class="a" />
+        <br/><br/>
+        <h:link value="Посмотреть задание" outcome="task" class="a" />
+      </div>
+
+      <div class="right_header">
+        Львова Елизавета Юрьевна
+        <br />
+        <strong>Группа:</strong> P3213<br /> <strong>Вариант:</strong> 1732
+      </div>
+    </header>
+
+    <h:form>
+      <div class="container">
+        <!-- Слева -->
+        <div class="graph-block">
+          <div class="R">
+            <h:outputLabel value="Радиус R: " for="rInput" />
+
+            <p:spinner
+              id="rInput"
+              value="#{pointBean.newPoint.r}"
+              min="0.1"
+              max="3"
+              stepFactor="0.1"
+              styleClass="custom-spinner"
+            >
+              <p:ajax event="valueChange" oncomplete="draw();"/>
+            </p:spinner>
+
+            <h:message for="rInput" />
+          </div>
+
+          <p:outputPanel id="canvasBlock">
+            <br/>
+            <canvas
+              id="canvas"
+              width="380"
+              height="380"
+              style="border: 0px solid #ccc"
+            ></canvas>
+          </p:outputPanel>
+        </div>
+
+        <!-- Справа -->
+        <div class="text-block">
+          <h3>Попади в область!</h3>
+
+          <div class="X">
+            <h:outputLabel value="Координата X: " for="X"/>
+            <h:inputText
+              id="X"
+              value="#{pointBean.newPoint.x}"
+              required="true"
+              styleClass="custom-input"
+            />
+            <h:message for="X" />
+          </div>
+
+          <div class="Y">
+            <h:outputLabel value="Координата Y: " for="yDisplay" />
+            <h:outputText id="yDisplay" value="#{pointBean.newPoint.y}" class="customY"/>
+
+            <p:inputText
+              id="yInput"
+              value="#{pointBean.newPoint.y}"
+              type="hidden"
+            >
+            </p:inputText>
+            <p:slider
+              for="yInput"
+              widgetVar="ySliderWidget"
+              minValue="-2"
+              maxValue="2"
+              step="1"
+              display="yDisplay"
+            >
+              <p:ajax event="slideEnd" oncomplete="draw();"/>
+            </p:slider>
+
+            <h:message for="yDisplay" />
+          </div>
+
+          <h:commandButton
+            id="query1"
+            action="#{pointBean.addPoint}"
+            value="Показать точку"
+            class="query"
+          >
+          <f:ajax execute="X yInput rInput" render="tableBlock"/>
+          </h:commandButton>
+
+          <h:commandButton
+            id="query2"
+            action="#{pointBean.clearData}"
+            value="Очистить данные"
+            class="query query2"
+          >
+          <f:ajax render="tableBlock"/>
+          </h:commandButton>  
+
+        </div>
+      </div>
+    </h:form>
+
+    <p:outputPanel id="tableBlock">
+      <h3 class="tb_header">История запросов</h3>
+      <table id="table">
+        <thead>
+          <tr>
+            <th style="width: 13%">Радиус R</th>
+            <th style="width: 13%">Коорд. X</th>
+            <th style="width: 13%">Коорд. Y</th>
+            <th style="width: 14%">Статус</th>
+            <th style="width: 22%">Дата и время</th>
+            <th style="width: 27%">Продолжительность обработки</th>
+          </tr>
+        </thead>
+        <tbody>
+          <ui:repeat value="#{pointBean.points}" var="point">
+            <tr>
+              <td>#{point.r}</td>
+              <td>#{point.x}</td>
+              <td>#{point.y}</td>
+              <td>#{point.result ? 'Попадание' : 'Промах'}</td>
+              <td>#{point.date}</td>
+              <td>#{point.nano} μs</td>
+            </tr>
+          </ui:repeat>
+        </tbody>
+      </table>
+    </p:outputPanel>
+    <script type="module" src="resources/js/script.js"></script>
+    <script type="module" src="resources/js/canvas.js"></script>
+  </h:body>
+</html>
